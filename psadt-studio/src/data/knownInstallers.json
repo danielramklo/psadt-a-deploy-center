@@ -1,0 +1,45 @@
+{
+  "7zSetup": {
+    "installerType": "NSIS",
+    "silentSwitch": "/S",
+    "confidence": "Verified",
+    "source": "SilentInstallHQ",
+    "sourceUrl": "https://silentinstallhq.com/7-zip-silent-install-how-to/"
+  },
+  "7zFM": {
+    "installerType": "NSIS",
+    "silentSwitch": "/S",
+    "confidence": "Verified",
+    "source": "SilentInstallHQ"
+  },
+  "CursorUserSetup": {
+    "installerType": "NSIS",
+    "silentSwitch": "/S",
+    "confidence": "Verified",
+    "source": "SilentInstallHQ"
+  },
+  "GoogleChromeStandaloneSetup": {
+    "installerType": "Custom",
+    "silentSwitch": "/silent /install",
+    "confidence": "Verified",
+    "source": "SilentInstallHQ"
+  },
+  "Firefox Setup": {
+    "installerType": "Custom",
+    "silentSwitch": "/S",
+    "confidence": "Likely",
+    "source": "Vendor documentation"
+  },
+  "vlc": {
+    "installerType": "NSIS",
+    "silentSwitch": "/S",
+    "confidence": "Verified",
+    "source": "SilentInstallHQ"
+  },
+  "notepad++": {
+    "installerType": "Inno Setup",
+    "silentSwitch": "/S",
+    "confidence": "Verified",
+    "source": "SilentInstallHQ"
+  }
+}

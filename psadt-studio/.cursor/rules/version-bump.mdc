@@ -1,0 +1,36 @@
+---
+description: Bump PackageForge version on every meaningful change or update
+alwaysApply: true
+---
+
+# Version bump on changes
+
+Whenever you make functional changes, UX updates, or bug fixes to **DeployCenter**, **always bump the version** and document the release.
+
+## When to bump
+
+- Any user-visible change (UI, features, fixes, build output, behavior)
+- Do **not** skip version bumps for "small" fixes — use patch (0.4.0 → 0.4.1) instead
+
+Use [semver](https://semver.org/):
+- **Patch** (0.4.0 → 0.4.1): bug fixes, small UX tweaks
+- **Minor** (0.4.x → 0.5.0): new features, larger UX passes
+- **Major**: breaking changes to package format or app behavior
+
+## Files to keep in sync
+
+Update **all** of these to the same version:
+
+1. `src/version.ts` — `APP_VERSION` (single source of truth for UI)
+2. `package.json` — `"version"`
+3. `src-tauri/Cargo.toml` — `version`
+4. `src-tauri/tauri.conf.json` — `"version"`
+5. `CHANGELOG.md` — new section under `[x.y.z] – YYYY-MM-DD` ([Keep a Changelog](https://keepachangelog.com/))
+
+## Changelog
+
+Add a concise entry describing **what changed and why**, grouped under Added / Changed / Fixed as appropriate.
+
+## After bumping
+
+Verify version displays correctly in Settings and the sidebar footer (`v{APP_VERSION}` from `src/version.ts`).

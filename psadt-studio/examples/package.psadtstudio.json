@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "id": "00000000-0000-4000-8000-000000000001",
+  "createdAt": "2026-05-23T12:00:00.000Z",
+  "updatedAt": "2026-05-23T12:00:00.000Z",
+  "metadata": {
+    "applicationName": "7-Zip",
+    "version": "24.09",
+    "publisher": "Igor Pavlov",
+    "architecture": "x64",
+    "installBehavior": "System",
+    "restartBehavior": "BasedOnExitCode",
+    "description": "Example PSADT v4 package for PSADT Studio",
+    "outputFolder": "C:\\PSADT\\Output"
+  },
+  "sourceFiles": [
+    {
+      "id": "a1000000-0000-4000-8000-000000000001",
+      "path": "C:\\Deploy\\Source\\7z2409-x64.msi",
+      "fileName": "7z2409-x64.msi",
+      "kind": "msi",
+      "productCode": "{23170F69-40C1-270A-1000-000108000000}",
+      "silentSwitches": "/qn"
+    }
+  ],
+  "installActions": [],
+  "uninstallActions": [],
+  "detectionRules": [],
+  "buildSettings": {
+    "psadtModulePath": "",
+    "intuneWinAppUtilPath": "",
+    "deploymentFolderName": "7-Zip-Deployment",
+    "runValidationOnExport": true
+  }
+}

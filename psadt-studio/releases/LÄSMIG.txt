@@ -1,0 +1,135 @@
+PackageForge 0.3.0 – testpaket
+==============================
+
+(Tidigare arbetsnamn: PSADT Studio. Se CHANGELOG.md för fullständig ändringslogg.)
+
+INSTALLERA
+----------
+Kör en av:
+  - PackageForge_0.3.0_x64-setup.exe   (rekommenderas, NSIS-installer)
+  - PackageForge_0.3.0_x64_en-US.msi   (MSI)
+
+Appen kräver Microsoft Edge WebView2 (finns normalt på Windows 10/11).
+PowerShell 7 (pwsh) rekommenderas för syntaxvalidering, annars Windows PowerShell.
+
+OBS: installerarna är fortfarande OSIGNERADE. På hårt låsta datorer kan Defender/ASR
+fortfarande blockera dem tills de kodsigneras (se scripts\sign-and-verify.ps1).
+
+
+NYTT: KOMPLETT REDESIGN + NYTT NAMN (PackageForge)
+--------------------------------------------------
+Appen är ombyggd till ett tydligt desktopverktyg för att skapa, hantera, uppdatera
+och bygga PSADT v4-paket för Intune och Configuration Manager.
+
+Vänstermeny (ny huvudnavigation):
+  - Dashboard
+  - Paketbibliotek
+  - Nytt paket
+  - Repository
+  - Intune-paket
+  - Inställningar
+  - Loggar
+
+1. DASHBOARD
+   Stat-cards: totalt antal paket, klara, saknar ikon, saknar detection,
+   uppdateringar, misslyckade builds. Snabbknappar (nytt MSI/EXE, Analyze installer,
+   bygg Intune, öppna repository) och lista med senaste paket.
+
+2. PAKETBIBLIOTEK
+   Tabell med alla paket (ikon, namn, version, publisher, installer, detection,
+   Intune, build-datum, tagg, status). Åtgärder: Öppna, Ny version, Öppna output,
+   Ta bort. Ta bort frågar och erbjuder två val:
+     a) ta bort bara från biblioteket
+     b) ta bort från biblioteket OCH radera paketmappen från disk.
+
+3. PAKETDETALJVY (klicka "Öppna" på ett paket)
+   Sticky action bar högst upp: Spara, Skapa ny version, Öppna output,
+   Bygg IntuneWin, Bygg. Tabbar:
+     Översikt · Installer · Argument · Detection · Registry tracking ·
+     Filer och actions · Intune · SCCM · Build-logg · Historik
+   Högerpanel: "Nästa rekommenderade åtgärd".
+
+4. ARGUMENT-TAB (det viktigaste nya)
+   - Installation: MSI args, EXE silent args, custom properties, transforms,
+     log args, undertryck omstart.
+   - Uninstall: MSI args, EXE uninstall args, product code, custom uninstall string.
+   - Repair: på/av, command, arguments.
+   - Variabler: Name / Value / Secret / Description. Använd i arguments som {Name}:
+       LICENSEKEY="{LicenseKey}" SERVER="{ServerName}"
+     Förhandsvisning visar "Resolved install command" – hemliga värden maskas.
+
+5. REPOSITORY
+   Peka ut din programkatalog (t.ex. D:\Packages eller \\server\source$\Applications).
+   Föreslagen struktur: <RepositoryRoot>\<Vendor>\<Application>\<Version>\
+   "Scan repository" listar alla version-mappar, om de har packageforge.json,
+   installer-filer, .intunewin och om de redan finns i biblioteket. Visar även
+   "finns på disk men inte i biblioteket".
+
+6. INTUNE-PAKET (riktig IntuneWin-build)
+   Visar install/uninstall/detection-kommandon med kopieringsknappar.
+   "Bygg IntuneWin" kör IntuneWinAppUtil.exe mot den färdiga paketmappen med
+   Invoke-AppDeployToolkit.exe som setup och skapar <App>_<Version>.intunewin.
+   Saknas verktyget visas knapp/länk för att ange/ladda ner Microsoft Win32
+   Content Prep Tool (ange sökväg under Inställningar).
+
+7. NYTT PAKET – förenklad wizard (6 steg)
+   1) Välj/dra in MSI/EXE
+   2) Analyze installer (namn, version, publisher, typ, silent-switch-confidence,
+      uninstall-metod, detection- och ikon-förslag) + "Använd rekommendationer"
+   3) Argument (install/uninstall/repair + variabler)
+   4) Detection (registry tracking som standard)
+   5) Output och repository (tagg, output folder, build PSADT, build IntuneWin)
+   6) Granska och bygg
+
+
+SÅ HÄR TESTAR DU
+----------------
+A) NYTT PAKET: Dashboard -> "Skapa nytt MSI-paket" eller "Nytt paket".
+   Dra in/välj en MSI eller EXE -> gå igenom de 6 stegen -> bygg.
+
+B) ARGUMENT + VARIABLER: I ett paket, öppna fliken "Argument".
+   Lägg till en variabel LicenseKey (Secret = på) och använd den i custom properties:
+     LICENSEKEY="{LicenseKey}"
+   Kontrollera att "Resolved install command" maskar värdet (********).
+
+C) PAKETBIBLIOTEK: Öppna ett paket, byt mellan tabbarna, testa "Ta bort" och se
+   de två valen (endast bibliotek / även disk).
+
+D) REPOSITORY: Inställningar/Repository -> peka ut en mapp med strukturen
+   <Vendor>\<App>\<Version> -> "Scan repository".
+
+E) INTUNE: Inställningar -> ange sökväg till IntuneWinAppUtil.exe. Bygg ett PSADT-paket,
+   gå till Intune-paket -> "Bygg IntuneWin" -> kontrollera .intunewin i output.
+
+
+NYTT I 0.3.0
+------------
+1. VERSIONSRUTA I INSTÄLLNINGAR
+   Inställningar visar nu appnamn + version (0.3.0) och en kort sammanfattning av
+   senaste ändringarna högst upp.
+
+2. INTUNEWIN-BUILD ÄR OMARBETAD
+   - Varje färdigt PSADT-paket får en undermapp: <PackageOutputFolder>\Intune
+   - "Bygg IntuneWin" lägger filen i:
+       <PackageOutputFolder>\Intune\<App>_<Version>.intunewin
+     Exempel:
+       ...\7-Zip 26.01 (x64 edition)-Deployment\Intune\7-Zip_26.01.00.0.intunewin
+   - Build körs mot en temporär staging-kopia där Intune-mappen exkluderas, så att
+     .intunewin aldrig paketerar in sig själv.
+   - Efter lyckad build visas: "Intune-paketet skapades framgångsrikt" med fil,
+     full sökväg, filstorlek och build time samt knappar:
+       Gå till Intune-mappen · Kopiera sökväg · Kopiera install command ·
+       Kopiera uninstall command · Visa Intune-instruktioner
+   - I Intune-mappen skapas Intune-Install-Info.txt (appnamn, version, publisher,
+     fil, install/uninstall, detection-regel, restart/install behavior, log path,
+     registry-nyckel).
+   - Vid fel visas stderr/stdout, exit code, det körda kommandot och rekommenderad
+     åtgärd. Ingen knapp gör något tyst.
+
+   TESTA: Bygg ett paket -> i success-dialogen klicka "Bygg IntuneWin"
+   (aktiv om IntuneWinAppUtil.exe är angiven i Inställningar, annars visas
+   "IntuneWinAppUtil.exe saknas. Välj verktyget i Inställningar."). Du kan också
+   bygga från paketdetaljvyns flik "Intune", som visar status (Inte byggt / Byggt /
+   Saknar IntuneWinAppUtil / Fel), sökväg och alla knappar.
+
+Skicka gärna feedback på vad som saknas eller behöver justeras.
